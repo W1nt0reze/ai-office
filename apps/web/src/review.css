@@ -12,3 +12,15 @@ main.trace{padding:24px max(4vw,calc((100vw - 830px)/2))}
 @keyframes send{to{left:92%}}
 .trace .bar{display:flex;align-items:center;gap:10px}
 .trace input{min-width:0;flex:1;accent-color:#ffc578}
+@media(max-width:760px){
+ .review-bar{display:grid;grid-template-columns:1fr 1fr}
+ .review-bar button{font-size:13px;padding:8px 4px}
+ .review-bar+.study header{gap:8px}
+ .review-bar+.study header>small{display:none}
+ .review-bar+.study header button{font-size:12px;padding:8px}
+ .review-bar+.study .study-title h1{font-size:22px;flex:auto}
+ .review-bar+.study .study-title{gap:6px;padding:12px 0}
+ .review-bar+.study .signals{gap:5px;margin-bottom:12px}
+ .review-bar+.study .signals button{min-height:36px;padding:6px}
+ .review-bar+.study .study-layout:has(.library) aside:has(>p+p){display:none}
+}
