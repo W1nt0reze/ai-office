@@ -32,7 +32,10 @@ jobs:
           AI_OFFICE_TEST_DIR="$RUNNER_TEMP" "$APP/Contents/MacOS/AI-Office" --smoke &
           pid=$!
           for n in {1..30}; do test -f "$RUNNER_TEMP/endpoint.txt" && break; sleep 1; done
-          curl -fsS "$(cut -d '#' -f1 "$RUNNER_TEMP/endpoint.txt")" | grep -q 'id="root"'
+          url=$(cut -d '#' -f1 "$RUNNER_TEMP/endpoint.txt")
+          curl -fsS "$url" > "$RUNNER_TEMP/page.html"
+          grep -q 'id="root"' "$RUNNER_TEMP/page.html"
+          for file in apps/web/dist/assets/*; do curl -fsS "${url}assets/$(basename "$file")" -o /dev/null; done
           kill "$pid"
           mkdir bundle
           mv "$APP" bundle/

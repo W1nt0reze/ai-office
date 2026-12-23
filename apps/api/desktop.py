@@ -19,6 +19,8 @@ app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
 token=secrets.token_urlsafe(24)
 origin=''
 base=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[2]/'apps/web/dist'))
+if sys.platform=='darwin' and getattr(sys,'frozen',False):
+    base=Path(sys.executable).resolve().parents[1]/'Resources'
 last=time.monotonic()
 prefs=Path(os.environ.get('AI_OFFICE_TEST_DIR',Path.home()/'.ai-office'))/'preferences.json'
 settings=dict(codex='',claude='',port=11434,theme='dark',motion=True,provider='codex',enabled=True)
