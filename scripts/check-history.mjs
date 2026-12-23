@@ -1,0 +1,31 @@
+import {chromium,expect} from '@playwright/test';
+const browser=await chromium.launch({channel:'msedge',headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1366,height:900}});
+ await page.route('https://fonts.googleapis.com/**',r=>r.abort());
+ page.on('pageerror',console.error);
+ await page.goto('http://127.0.0.1:5173/#/runs');
+ await expect(page.locator('.live-task')).toHaveCount(2);
+ await page.getByRole('button',{name:/Пагинация/}).click();
+ await expect(page.locator('details')).toContainText('Марк → Лея');
+ const downloaded=page.waitForEvent('download');
+ await page.locator('a[download="pages.py"]').click();
+ expect((await downloaded).suggestedFilename()).toBe('pages.py');
+ await page.getByText('Показать передачу').click();
+ await expect(page.locator('.live-task').nth(1).locator('.parcel')).toHaveCount(1);
+ await page.getByText('Пауза').click();
+ await page.locator('input[type=range]').fill('0');
+ await expect(page.locator('.parcel')).toHaveCount(0);
+ await expect(page.locator('pre')).toHaveCount(0);
+ const history=page.locator('select');
+ await history.selectOption({index:2});
+ await expect(page.locator('h1')).toHaveText('История запусков');
+ await expect(page.locator('pre')).toHaveCount(2);
+ await expect(page.getByText('Проверка не пройдена',{exact:true}).first()).toBeVisible();
+ await history.selectOption({index:await history.locator('option').count()-1});
+ await expect(page.locator('.live-task')).toHaveCount(1);
+ await expect(page.locator('pre').first()).toContainText('Пушкин');
+ await page.getByText('К потоку').click();
+ await expect(page.locator('.live-task')).toHaveCount(2);
+ console.log('History, replay, current stream OK');
+}finally{await browser.close()}

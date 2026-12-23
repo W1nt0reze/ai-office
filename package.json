@@ -1,0 +1,15 @@
+{
+  "name": "ai-office",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "demo": "node scripts/build-review.mjs",
+    "preview": "npm run preview --workspace apps/web",
+    "test": "vitest run",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {"vitest": "5.1.0", "@playwright/test": "1.65.0"}
+}

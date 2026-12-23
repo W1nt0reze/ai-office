@@ -1,0 +1,65 @@
+.study{
+  --bg:#251d1a;--panel:#352a25;--panel2:#49372e;--accent:#ffd397;--accent-soft:#604535;--line:#795e49;--muted:#dac5ae;--text:#fff3dd;
+  min-height:100vh;background:var(--bg);color:var(--text);padding:0 4vw 32px;font:15px/1.45 'Segoe UI',sans-serif;
+}
+[data-theme=light] .study{--bg:#f4ead8;--panel:#fff9ec;--panel2:#efdfc6;--accent:#812e38;--accent-soft:#f5d4ad;--line:#bb9873;--muted:#705540;--text:#36251e}
+.study h1,.study h2,.study header strong,.study .chat-name{font: bold 22px/1.25 Georgia,serif;letter-spacing:0}
+.study h1{font-size:30px}
+.study header,.study-title,.study .chat-name,.study .signals{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.study header{min-height:74px;border-bottom:1px solid var(--line);padding:12px 0}
+.study header strong,.study-title>:first-child{margin-right:auto;flex:1}
+.study a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.study-title{padding:22px 0}
+.study button{border-radius:4px;font-size:14px;line-height:1.35}
+.study header button,.study .protocol button{color:white;background:#943b42;border:1px solid #be7471;font-weight:600}
+.study button:hover{filter:brightness(1.13)}
+.study .signals{margin-bottom:20px;gap:10px}
+.study .signals p{min-height:46px;display:flex;align-items:center}
+.study .signals button{flex:1 1 200px;min-height:46px;font-weight:bold}
+.study .failed{--alert:#a6222d}
+.study .blocked{--alert:#643774}
+.study .waiting_human{--alert:#ffcb6e;--ink:#462506}
+.study .signals button,.study .staff span{background:var(--alert,var(--panel2));color:var(--ink,var(--text))}
+.study .failed,.study .blocked{--ink:white}
+.study-layout{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
+.study-layout aside,.study .protocol,.study-layout section{border:1px solid var(--line);background:var(--panel);box-shadow:0 3px #140b0622;border-radius:5px}
+.study-layout aside,.study .protocol{display:grid;gap:14px;padding:20px}
+.study-layout aside{position:sticky;top:10px}
+.study-layout aside article{padding-top:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.study-layout aside strong{color:var(--accent)}
+.study .hall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.study .hall section{border-bottom:5px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 42px,#97694416 42px 44px),var(--panel)}
+.study .chat-name{background:var(--panel2);border:none;border-bottom:1px solid var(--line);justify-content:space-between;font-size:18px;width:100%;padding:10px 14px}
+.study small{font:12px/1.35 'Segoe UI',sans-serif}
+.study .staff button{background:transparent;border:1px solid transparent;padding:8px 3px}
+.study .staff button:hover,.study .staff button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.study .hall .staff{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:3px;padding:12px 4px}
+.study .hall .staff button{flex:1 1 76px;flex-direction:column;justify-content:flex-start;gap:4px;max-width:160px}
+.study .staff span{font-size:12px;padding:4px;border-radius:3px;margin-top:auto}
+.study .hall .staff small{min-height:33px}
+.study .hall .staff span{max-width:100%;overflow-wrap:anywhere}
+.study .protocol details{padding-top:12px;border-top:1px solid var(--line)}
+.study summary{cursor:pointer;color:var(--accent)}
+.study .staff i{--coat:#679485;--hair:#683f2b;display:block;width:40px;height:48px;background:
+ linear-gradient(#302022 0 0) 12px 16px/4px 4px,
+ linear-gradient(#302022 0 0) 24px 16px/4px 4px,
+ linear-gradient(var(--hair) 0 0) 4px 4px/32px 8px,
+ linear-gradient(var(--hair) 0 0) 8px 0/24px 4px,
+ linear-gradient(#edba88 0 0) 8px 8px/24px 20px,
+ linear-gradient(#f7e0b2 0 0) 16px 28px/8px 12px,
+ linear-gradient(var(--coat) 0 0) 4px 28px/32px 16px,
+ linear-gradient(#241819 0 0) 8px 44px/8px 4px,
+ linear-gradient(#241819 0 0) 24px 44px/8px 4px;
+ background-repeat:no-repeat;filter:drop-shadow(0 2px 0 #0004)}
+.study .staff button:nth-child(2n) i{--coat:#ae5554;--hair:#30252b}
+.study .staff button:nth-child(3n) i{--coat:#9377a9;--hair:#c57b43}
+.study .staff button:nth-child(5n) i{--coat:#c79348;--hair:#816755}
+.study .ledger{display:grid;gap:8px}
+.study .ledger .staff button{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;text-align:left;padding:4px 14px}
+.study .ledger span{justify-self:end}
+.study .protocol{max-width:590px;margin:6vh auto;padding:32px}
+.study .protocol button{margin:3px}
+.study input,.study select{color:inherit;background:var(--panel2);padding:8px;border:1px solid var(--line);border-radius:4px}
+.study select{width:100%;margin-top:5px}
+@media(max-width:1150px){.study .hall{grid-template-columns:1fr}}
+@media(max-width:760px){.study-layout{grid-template-columns:1fr}.study-layout aside{position:static}.study-title>:first-child{flex-basis:100%}.study .protocol{padding:16px}.study .ledger .staff button{padding:5px}.study header strong{font-size:17px}}

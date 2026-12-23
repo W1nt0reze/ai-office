@@ -1,0 +1,14 @@
+.review-bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 4vw;background:#38271e}
+.review-bar button{color:#fff3dc;background:#48372f;border:1px solid #825f49;font:15px 'Segoe UI';border-radius:4px}
+.review-bar [aria-pressed=true]{color:#362012;background:#ffd79e}
+main.trace{padding:24px max(4vw,calc((100vw - 830px)/2))}
+.trace p,.trace h2{margin:10px 0}
+.trace-scene{position:relative;margin:20px auto}
+.trace canvas{width:100%;display:block;image-rendering:pixelated}
+.trace-scene b{position:absolute;bottom:6%;transform:translateX(-50%);font-size:clamp(10px,2vw,16px)}
+.trace-scene i{position:absolute;top:31%;border-top:3px dashed #ffdd83;filter:drop-shadow(0 1px 3px #261308)}
+.trace-scene i:after{content:'';position:absolute;top:-9px;right:-5px;border:8px solid transparent;border-left:14px solid #ffdc72}
+.trace-scene i:before{content:'✉';position:absolute;left:0;top:-25px;color:#ffefb5;font:32px 'Segoe UI Symbol';animation:send 2.2s ease-in-out forwards;animation-play-state:inherit}
+@keyframes send{to{left:92%}}
+.trace .bar{display:flex;align-items:center;gap:10px}
+.trace input{min-width:0;flex:1;accent-color:#ffc578}
