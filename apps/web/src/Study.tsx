@@ -138,7 +138,7 @@ export function Study({review=false}:{review?:boolean}){
             </section>)}
           </div>}
           </div>
-          <aside><h2>{task?.title??'Подробности'}</h2>
+          <aside data-empty={!task}><h2>{task?.title??'Подробности'}</h2>
             {demo&&member&&<strong>{member.name} · {areas[member.activity]} · {stages[member.status]}</strong>}
             {demo&&!list&&!task&&<p>Золотая метка показывает, у кого сейчас задание. Конверт движется вместе с отправителем.</p>}
             {!task&&<p>Выберите задачу или участника.</p>}

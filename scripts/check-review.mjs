@@ -21,6 +21,9 @@ try{
    }))).toBe(true);
    await page.screenshot({path:'output/demo-'+width+'.png'});
  }
+ await page.locator('.signals .failed').click();
+ await expect(page.locator('aside')).toBeVisible();
+ await expect(page.locator('aside')).toContainText('ISBN');
  await page.setViewportSize({width:1369,height:920});
  const click=name=>page.getByRole('button',{name}).first().click();
  await click('Показать список');await click('Показать офис');

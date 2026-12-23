@@ -22,5 +22,5 @@ main.trace{padding:24px max(4vw,calc((100vw - 830px)/2))}
  .review-bar+.study .study-title{gap:6px;padding:12px 0}
  .review-bar+.study .signals{gap:5px;margin-bottom:12px}
  .review-bar+.study .signals button{min-height:36px;padding:6px}
- .review-bar+.study .study-layout:has(.library) aside:has(>p+p){display:none}
+ .review-bar+.study .study-layout:has(.library) aside[data-empty=true]{display:none}
 }
