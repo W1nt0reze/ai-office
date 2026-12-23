@@ -96,8 +96,8 @@ export function Study({review=false}:{review?:boolean}){
   }
   const form=phase==='setup'||phase==='ready'||phase==='rating'||phase==='end';
   return <main className="study">
-    <header>{review?<small>ИИ-офис · Демо</small>:<Link to="/">‹ ИИ-офис</Link>}<strong>{demo?'Библиотека команды':'Сравнение интерфейсов'}</strong>
-      {demo&&<>{!review&&<Link to="/live">Чаты Codex</Link>}<button onClick={setup}>{review?'Пробное исследование':'Начать исследование'}</button></>}</header>
+    <header>{review?<small>ИИ-офис · Демо</small>:<Link to="/">‹ Библиотека</Link>}<strong>{demo?'Библиотека команды':'Сравнение интерфейсов'}</strong>
+      {demo&&<><button onClick={setup}>{review?'Пробное исследование':'Начать исследование'}</button></>}</header>
     {form?<article className="protocol">
       {phase==='setup'&&<>
         <h1>Наблюдение за командой</h1>

@@ -1,0 +1,22 @@
+.study.shell{display:grid;grid-template-columns:196px minmax(0,1fr);padding:0}
+.shell .pages{min-width:0}
+.shell main.study{padding-inline:2vw}
+.spine{background:var(--panel);border-right:4px solid var(--line);padding:20px 10px;display:flex;flex-direction:column;gap:6px}
+.spine h2{color:var(--accent);padding:12px 14px 22px}
+.study .spine a{display:flex;gap:11px;align-items:center;color:var(--text);padding:12px 10px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.spine a[aria-current],.spine a:hover{background:var(--panel2);border-color:var(--line);color:var(--accent)}
+.spine a b{background:#a02933;color:white;padding:0 6px}
+.sheet,.records{display:grid;gap:14px;margin:20px 0;align-content:start}
+.sheet{max-width:740px;background:var(--panel);border:1px solid var(--line);padding:24px}
+.sheet input:not([type=checkbox]){margin-top:8px}
+.sheet input[type=checkbox]{width:auto}
+.records{max-height:76vh;overflow:auto;gap:8px}
+.records button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;overflow-wrap:anywhere}
+.records button small{grid-column:1/-1}
+.records pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.still *{animation:none!important;transition:none!important}
+.shell .watch-layout{margin-top:16px}
+.shell .watch-panel{overflow-wrap:anywhere}
+@media(max-width:1150px){.study.shell{display:block}.spine{padding:6px;flex-direction:row;flex-wrap:wrap;border:0;border-bottom:2px solid var(--line)}.spine h2{padding:6px}.study .spine a{padding:6px;font-size:13px}}
+@media(max-width:650px){.records{max-height:34vh}.sheet{padding:12px}.spine h2{display:none}.study .spine a{gap:4px}}
+

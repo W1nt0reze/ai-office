@@ -96,12 +96,13 @@ class Claude:
 
 
 class Ollama:
-    def __init__(self):
+    def __init__(self,port=11434):
+        self.port=port
         self.changed={}
         self.client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
     def models(self,key):
-        with self.client.open('http://127.0.0.1:11434/api/'+key,timeout=2) as response:
+        with self.client.open(f'http://127.0.0.1:{self.port}/api/'+key,timeout=2) as response:
             return {m['name'] for m in json.load(response)['models']}
 
     def snapshot(self,selected):

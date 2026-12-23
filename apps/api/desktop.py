@@ -10,7 +10,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 import uvicorn
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from app.sources import Ollama, Claude
 from app.chats import Observer
@@ -20,6 +20,29 @@ token=secrets.token_urlsafe(24)
 origin=''
 base=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[2]/'apps/web/dist'))
 last=time.monotonic()
+prefs=Path(os.environ.get('AI_OFFICE_TEST_DIR',Path.home()/'.ai-office'))/'preferences.json'
+settings=dict(codex='',claude='',port=11434,theme='dark',motion=True,provider='codex',enabled=True)
+try:
+    settings.update(json.loads(prefs.read_text(encoding='utf8')))
+except (OSError,ValueError):
+    pass
+
+
+@app.api_route('/preferences',methods=['GET','POST'])
+async def preferences(request:Request):
+    if not secrets.compare_digest(request.headers.get('x-office',''),token):
+        raise HTTPException(403)
+    if request.method=='POST':
+        data=await request.json()
+        if set(data)!=set(settings) or data['provider'] not in ('claude','codex','ollama') or not 1<=int(data['port'])<=65535:
+            raise HTTPException(400)
+        for key in ('codex','claude'):
+            if data[key] and not Path(data[key]).expanduser().is_dir():
+                raise HTTPException(400,detail='Папка не найдена · '+key)
+        prefs.parent.mkdir(exist_ok=True,parents=True)
+        prefs.write_text(json.dumps(data),encoding='utf8')
+        settings.update(data)
+    return settings
 
 
 @app.post('/alive')
@@ -30,10 +53,10 @@ def alive(request:Request):
     return {}
 
 
-def generate(model,prompt):
+def generate(model,prompt,port):
     body=json.dumps(dict(model=model,prompt=prompt,stream=False,think=False,options={'num_predict':768})).encode()
     client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    req=urllib.request.Request('http://127.0.0.1:11434/api/generate',data=body,headers={'Content-Type':'application/json'})
+    req=urllib.request.Request(f'http://127.0.0.1:{port}/api/generate',data=body,headers={'Content-Type':'application/json'})
     with client.open(req,timeout=240) as r:
         return json.load(r)['response']
 
@@ -46,7 +69,8 @@ async def watch(ws:WebSocket,source:str):
         await ws.close()
         return
     await ws.accept()
-    reader=readers[source]()
+    folder=settings.get(source)
+    reader=Ollama(int(settings['port'])) if source=='ollama' else readers[source](*([Path(folder).expanduser()] if folder else []))
     selected=''
     prior=None
     pending=None
@@ -55,10 +79,16 @@ async def watch(ws:WebSocket,source:str):
         if not secrets.compare_digest(await asyncio.wait_for(ws.receive_text(),5),token):
             await ws.close()
             return
-        while True:
+        while settings['enabled']:
             last=time.monotonic()
             try:
                 frame=await asyncio.to_thread(reader.snapshot,selected)
+                for entry in frame['items']:
+                    if source=='codex':
+                        record=reader.cache.get(entry['id'])
+                        entry['hasAnswer']=bool(record and record.answer)
+                    if source=='claude':
+                        entry['hasAnswer']=entry['status']=='done'
                 if pending:
                     entry=next((x for x in frame['items'] if x['id']==model),None)
                     if entry and not pending.done():
@@ -70,7 +100,7 @@ async def watch(ws:WebSocket,source:str):
                             await ws.send_json(dict(reply='Ошибка генерации. Проверьте доступность локальной модели.',model=model))
                         pending=None
             except Exception:
-                frame={'error':{'codex':'Нет доступного индекса Codex','claude':'Не удалось прочитать журналы Claude Code','ollama':'Нет связи с Ollama на порту 11434'}[source]}
+                frame={'error':{'codex':'Нет доступного индекса Codex','claude':'Не удалось прочитать журналы Claude Code','ollama':f'Нет связи с Ollama на порту {reader.port if source=="ollama" else ""}'}[source]}
             await ws.send_json(frame if prior!=frame else {'pulse':True})
             prior=frame
             try:
@@ -78,7 +108,7 @@ async def watch(ws:WebSocket,source:str):
                 selected=str(cmd.get('selected',''))[:256]
                 if source=='ollama' and not pending and cmd.get('prompt') and selected in [i['id'] for i in frame.get('items',[])]:
                     model=selected
-                    pending=asyncio.create_task(asyncio.to_thread(generate,model,cmd['prompt'][:6000]))
+                    pending=asyncio.create_task(asyncio.to_thread(generate,model,cmd['prompt'][:6000],reader.port))
             except asyncio.TimeoutError:
                 pass
     except (WebSocketDisconnect,ValueError,asyncio.TimeoutError):

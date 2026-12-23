@@ -1,7 +1,7 @@
 [Setup]
 AppId=AI-Office-Windows
 AppName=AI Office
-AppVersion=0.2.0
+AppVersion=0.3.0
 DefaultDirName={localappdata}\Programs\AI Office
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
