@@ -26,7 +26,8 @@ jobs:
           python -m pip install -r apps/api/requirements.txt pyinstaller
           python -m PyInstaller --windowed --name AI-Office --paths apps/api --collect-submodules uvicorn --add-data "apps/web/dist:." apps/api/desktop.py
           APP=dist/AI-Office.app
-          lipo -verify_arch ${{ matrix.arch }} "$APP/Contents/MacOS/AI-Office"
+          lipo "$APP/Contents/MacOS/AI-Office" -verify_arch ${{ matrix.arch }}
+          codesign --force --deep --sign - "$APP"
           codesign --verify --deep "$APP"
           AI_OFFICE_TEST_DIR="$RUNNER_TEMP" "$APP/Contents/MacOS/AI-Office" --smoke &
           pid=$!

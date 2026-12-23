@@ -20,6 +20,7 @@ try{
    await page.setViewportSize({width,height:900});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
  }
+ await page.locator('.spine').getByText('История').click();
  await page.getByText('Отдельные запуски').click();
  await expect(page.locator('.live-task').first()).toBeVisible();
  console.log('Automatic tracking and runs OK');
