@@ -1,6 +1,9 @@
 .watch-layout{display:grid;grid-template-columns:minmax(320px,36%) 1fr;gap:26px;align-items:start}
 .watch-layout>div{min-width:0}
 .watch input{width:100%}
+.providers{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.providers textarea{flex:1;min-width:220px;background:var(--panel);color:var(--text);font:inherit;padding:12px;border:1px solid var(--line)}
+.providers pre{flex-basis:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .team-playback{padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--panel2);border-left:4px solid var(--accent);margin-bottom:16px}
 .team-playback strong{flex:auto;color:var(--accent)}
 .team-playback.paused+.watch-layout .mail-route i{animation-play-state:paused}

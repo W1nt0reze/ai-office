@@ -3,7 +3,7 @@ import {Link,useSearchParams} from 'react-router-dom';
 import {CommonRoom} from './CommonRoom';
 import './chats.css';
 
-export const labels={running:'В работе',done:'Ответ готов',waiting:'Нужен ответ',error:'Ошибка',stopped:'Остановлено',stale:'Нет свежих данных',index:'Только в индексе',unknown:'Статус неизвестен'};
+export const labels={running:'В работе',done:'Ответ готов',waiting:'Нужен ответ',error:'Ошибка',stopped:'Остановлено',stale:'Нет свежих данных',index:'Только в индексе',unknown:'Статус неизвестен',installed:'Установлена',loaded:'В памяти'};
 export type Chat={id:string;title:string;project:string;updated:number;at:number;status:keyof typeof labels;activity:'research'|'build'|'validate';agents:string[];parent?:string;role?:string;action?:string};
 export type Transfer={at:number;sender:string;target:string;kind:string;label:string};
 type Frame={items:Chat[];transfers?:Transfer[];selected:string;question:string;answer:string;events:{at:number;label:string}[]};
@@ -15,6 +15,13 @@ export function Chats(){
  const [project,setProject]=useState('');
  const [filter,setFilter]=useState('');
  const [params]=useSearchParams();
+ const desktop=params.get('desktop')||sessionStorage.getItem('officeDesktop');
+ if(params.get('desktop'))sessionStorage.setItem('officeDesktop',desktop!);
+ const providers={codex:'Codex',claude:'Claude Code',ollama:'Ollama'};
+ const [provider,switchTo]=useState<keyof typeof providers>('codex');
+ const [prompt,edit]=useState('');
+ const [reply,respond]=useState('');
+ const [busy,working]=useState(false);
  const [pinned,pin]=useState(params.get('team')||'');
  const autoReplay=useRef(params.has('replay'));
  const [queue,setQueue]=useState<Transfer[]>([]);
@@ -31,25 +38,26 @@ export function Chats(){
  useEffect(()=>{
    let closed=false,timer:number,last=Date.now();
    function connect(){
-     const ws=new WebSocket('ws://127.0.0.1:8000/api/v1/codex/watch');
+     const ws=new WebSocket(desktop?'ws://'+location.host+'/watch/'+provider:'ws://127.0.0.1:8000/api/v1/codex/watch');
      socket.current=ws;last=Date.now();
-     ws.onopen=()=>{if(chosen.current)ws.send(chosen.current)};
+     ws.onopen=()=>{if(desktop)ws.send(desktop);if(chosen.current)ws.send(desktop?JSON.stringify({selected:chosen.current}):chosen.current)};
      ws.onmessage=e=>{
        if(closed)return;
        const data=JSON.parse(e.data);
        last=Date.now();
-       if(data.error){setConnection(data.error);return}
+       if('reply' in data){working(false);respond(data.model+' · '+data.reply);return}
+       if(data.error){setConnection(data.error);working(false);return}
        if(!data.pulse){setFrame(data);setConnection('Синхронизация включена')}
      };
-     ws.onclose=()=>{if(!closed){setConnection('Нет связи · повторное подключение');timer=window.setTimeout(connect,2000)}};
+     ws.onclose=()=>{if(!closed){working(false);setConnection('Нет связи · повторное подключение');timer=window.setTimeout(connect,2000)}};
    }
    connect();
    const watchdog=setInterval(()=>{if(Date.now()-last>10000)socket.current?.close()},3000);
    return ()=>{closed=true;clearInterval(watchdog);clearTimeout(timer);socket.current?.close()};
- },[]);
+ },[provider,desktop]);
  function choose(id:string){
    chosen.current=id;pin(id);
-   if(socket.current?.readyState===WebSocket.OPEN)socket.current.send(id);
+   if(socket.current?.readyState===WebSocket.OPEN)socket.current.send(desktop?JSON.stringify({selected:id}):id);
  }
  const {items,events,selected,question,answer}=frame;
  const all=items.filter(c=>!c.parent);
@@ -70,7 +78,7 @@ export function Chats(){
  const history=(frame.transfers??[]).filter(m=>team(m.sender)===root&&team(m.target)===root&&
    ['spawnagent','sendmessage','sendinput','followuptask','result'].includes(m.kind)).reverse();
  function replay(){
-   pin(selected);chosen.current=selected;socket.current?.readyState===WebSocket.OPEN&&socket.current.send(selected);
+   choose(selected);
    setQueue(history);setTotal(history.length);pause(false);
  }
  useEffect(()=>{
@@ -81,7 +89,21 @@ export function Chats(){
  },[selected,history.length]);
  const display=(id:string)=>{const c=items.find(x=>x.id===id);return c?.parent?c.title:'Codex'};
  return <main className="study watch">
-   <header><Link to="/study">‹ Библиотека</Link><strong>Чаты Codex</strong><Link to="/runs">Отдельные запуски</Link><small role="status">{connection}</small></header>
+   <header><Link to="/study">‹ Библиотека</Link><strong>{providers[provider]}</strong>{!desktop&&<Link to="/runs">Отдельные запуски</Link>}<small role="status">{connection}</small></header>
+   {desktop&&<div className="providers">
+    {(Object.keys(providers) as (keyof typeof providers)[]).map(k=><button key={k} disabled={busy} aria-pressed={provider===k} onClick={()=>{
+      if(k===provider)return;
+      setQueue([]);setFrame({items:[],events:[],answer:'',question:'',selected:''});setConnection('Подключение…');
+      query('');setFilter('');setProject('');pin('');chosen.current='';respond('');switchTo(k);
+    }}>{providers[k]}</button>)}
+    <p>{provider==='ollama'?'Выберите установленную модель. Видны запросы из этого окна.':provider==='claude'?'Чтение локальных журналов Claude Code. Запустите задачу в Claude Code.':'Чтение локальных чатов. Задания и разрешения остаются в Codex.'}</p>
+   </div>}
+   {desktop&&provider==='ollama'&&current&&<form className="providers" onSubmit={e=>{e.preventDefault();if(!busy&&prompt.trim()&&socket.current?.readyState===WebSocket.OPEN){working(true);respond('');choose(selected);socket.current.send(JSON.stringify({selected,prompt}))}}}>
+     <textarea required maxLength={6000} aria-label="Задача Ollama" placeholder="Например, напиши функцию на Python" value={prompt} onChange={e=>edit(e.target.value)}/>
+     <button disabled={busy||connection!=='Синхронизация включена'}>{busy?'В работе…':'Отправить · '+current.title}</button>
+     {reply&&<pre>{reply}</pre>}
+   </form>}
+   {desktop&&!items.length&&<p>Нет доступных данных. <Link to="/study">Открыть демо без подключения</Link></p>}
    <div className="study-title"><h1>Работа команды</h1>
      {!playing&&history.length>0&&<button onClick={replay}>Повторить передачи · {history.length}</button>}
      <button aria-pressed={!pinned} onClick={()=>choose('')}>Следить за активным чатом</button>
@@ -93,7 +115,7 @@ export function Chats(){
      <button onClick={()=>setQueue([])}>Завершить повтор</button>
    </div>}
    <div className="watch-layout">
-     <CommonRoom items={items} moves={frame.transfers??[]} selected={selected} choose={choose} online={connection==='Синхронизация включена'} playback={playing}/>
+     <CommonRoom items={items} moves={frame.transfers??[]} selected={selected} choose={choose} online={connection==='Синхронизация включена'} playback={playing} provider={providers[provider]}/>
      <div className="watch-panel">
      <details open={!pinned}><summary>Все чаты · {all.length}</summary>
      <div>

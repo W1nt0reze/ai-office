@@ -20,8 +20,8 @@ function Shelves({index}:{index:number}){
  useEffect(()=>paintRoom(ref.current!,index%4),[index]);
  return <canvas className="shelves" ref={ref} width={240} height={100}/>;
 }
-type Props={items:Chat[];moves:Transfer[];selected:string;choose:(id:string)=>void;online:boolean;playback?:Transfer};
-export function CommonRoom({items,moves,selected,choose,online,playback}:Props){
+type Props={items:Chat[];moves:Transfer[];selected:string;choose:(id:string)=>void;online:boolean;playback?:Transfer;provider?:string};
+export function CommonRoom({items,moves,selected,choose,online,playback,provider="Codex"}:Props){
  const scene=useRef<HTMLDivElement>(null);
  const [manual,setReplay]=useState<Transfer|null>(null);
  const replay=playback??manual;
@@ -70,7 +70,7 @@ export function CommonRoom({items,moves,selected,choose,online,playback}:Props){
  },[signature]);
  useEffect(()=>{if(!manual)return;const t=setTimeout(()=>setReplay(null),4000);return ()=>clearTimeout(t)},[manual]);
  const name=(id:string)=>byId.get(id)?.title??'Агент';
- const caption=(id:string)=>byId.get(id)?.parent?name(id):'Codex';
+ const caption=(id:string)=>byId.get(id)?.parent?name(id):provider;
  const teamName=(id:string)=>groups.find(g=>g.some(c=>c.id===id))?.[0]?.title;
  function show(m:Transfer){
    setReplay({...m});choose(m.target);
@@ -102,7 +102,7 @@ export function CommonRoom({items,moves,selected,choose,online,playback}:Props){
           <Shelves index={i}/>
           {seats.map((c,k)=>{
             const seat=[[],[2],[1,3],[0,2,4],[0,1,3,4],[0,1,2,3,4]][seats.length][k];
-            const caption=c.id===root.id?'Codex':c.title;
+            const caption=c.id===root.id?provider:c.title;
             const state=c.status==='running'?action[c.activity]:labels[c.status];
             return <button key={c.id} className={'occupant '+c.status} data-seat={c.id} style={{left:(seat*20+10)+'%'}}
               title={[c.title,c.role,state,c.action].filter(Boolean).join(' · ')} onClick={()=>choose(c.id)} aria-pressed={selected===c.id}>
@@ -111,7 +111,7 @@ export function CommonRoom({items,moves,selected,choose,online,playback}:Props){
           })}
          </div>
          <div className="bench-log">{seats.filter(c=>c.action&&c.status==='running').map(c=><button key={c.id} onClick={()=>choose(c.id)} title={c.action}>
-          <b>{c.id===root.id?'Codex':c.title}</b><span>{c.status==='running'?c.action||action[c.activity]:labels[c.status]}</span>
+          <b>{c.id===root.id?provider:c.title}</b><span>{c.status==='running'?c.action||action[c.activity]:labels[c.status]}</span>
          </button>)}</div>
         </div>
       });
@@ -120,7 +120,7 @@ export function CommonRoom({items,moves,selected,choose,online,playback}:Props){
    </div>
    <div className="dispatch">
     <h2>Передачи и связь</h2>
-    {!recent.length&&<p>Codex пока не сообщил о передачах между участниками зала.</p>}
+    {!recent.length&&<p>Для этого источника нет записанных передач.</p>}
     {recent.slice(0,12).map(m=>{
       const transfer=category(m);
       return <button key={keyFor(m)} className={transfer} onClick={()=>transfer?show(m):choose(m.target)}>
