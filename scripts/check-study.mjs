@@ -1,8 +1,8 @@
 import {chromium,expect} from '@playwright/test';
-const browser=await chromium.launch({channel:'msedge',headless:true});
+const browser=await chromium.launch({...(process.env.CI?{}:{channel:'msedge'}),headless:true});
 try {
  const p=await browser.newPage({viewport:{width:1440,height:900}});
- p.setDefaultTimeout(4000);
+ p.setDefaultTimeout(10000);
  p.on('pageerror',console.error);
  await p.route('https://fonts.googleapis.com/**',r=>r.abort());
  await p.goto('http://127.0.0.1:5173/#/study');
@@ -60,8 +60,11 @@ try {
   for(let block=0;block<2;block++){
    const b=(code>2)!==Boolean(block);
    await click('Начать задание');
-   await expect(p.locator('.staff button')).toHaveCount(8);
-   await click(/Нужен ответ ·/);
+   await expect(p.locator('.reader,.ledger .staff button')).toHaveCount(8);
+   await expect(p.locator('.signals')).toHaveCount(0);
+   await expect(p.getByRole('button',{name:'Пропустить'})).toBeDisabled();
+   await expect(p.getByRole('button',{name:'Пропустить'})).toBeEnabled({timeout:10000});
+   await p.locator('.lib-heading,.chat-name').filter({hasText:b?'Фильтры':'Поиск'}).click();
    await click('Выбрать эту задачу');
    await click('Начать задание');
    await click(b?/Лев/:/Ира/);
@@ -69,6 +72,7 @@ try {
    for(const [k,v] of ['Завершено',b?'Свежие данные':'Нет свежих данных','Не проверено'].entries()) await p.locator('select').nth(k).selectOption({label:v});
    await click('Ответить');
    await click('Начать задание');
+   await expect(p.locator('.publication')).toContainText('v2',{timeout:10000});
    await click(b?/Борис/:/Иван/);
    await click(/Открыть/);
    await click(b?'Проверка не пройдена':'Проверка пройдена');

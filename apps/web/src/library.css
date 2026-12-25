@@ -50,3 +50,7 @@
 .library .lib-history button:hover,.library .lib-history button[aria-current=true]{background:var(--accent-soft)}
 @media(max-width:1090px){.library .stacks{grid-template-columns:1fr}}
 @media(max-width:760px){.study-layout:has(.library) aside{grid-row:1;padding:12px;gap:4px}.library .lib-history{padding:8px}.library .lib-history button{font-size:12px;padding:8px 2px;grid-template-columns:32px 1fr 1fr}}
+
+.experiment-info{display:grid;grid-template-columns:1fr 1fr}
+.study .experiment-info button{display:grid;gap:3px;text-align:left;font-size:13px;padding:6px;min-width:0}
+.study .publication{margin:0 0 8px;color:var(--accent);font-weight:bold}

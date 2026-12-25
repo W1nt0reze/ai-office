@@ -21,7 +21,7 @@ export const sets = [
    question:'Учитывать время начала или только дату показа?', file:'poster.html', report:'report.md', content:'Афиша. Добавлен фильтр по площадке.'},
 ];
 
-export function snapshot(index:number) {
+export function snapshot(index:number,beforeStep?:number) {
   const data=sets[index];
   const events:OfficeEvent[]=[];
   function add(event:OfficeEvent){
@@ -35,20 +35,24 @@ export function snapshot(index:number) {
   const stale=index?5:4;
   for(const n of [stale,0,1,2,3,9-stale,6,7]){
     add({...base,at:n===stale?2:35,type:'agent.activity',agentId:'a'+n,taskId:'t'+Math.floor(n/2),
-      name:data.names[n],activity:activities[n],status:n===2?'waiting_human':n>=6?'completed':'running'});
+      name:data.names[n],activity:n===2&&beforeStep===0?'research':activities[n],status:n===2&&beforeStep!==0?'waiting_human':n>=6?'completed':'running'});
   }
+  if(beforeStep!==0){
   add({...base,at:36,type:'attention.requested',requestId:'q',agentId:'a2',taskId:'t1',question:data.question});
   add({...base,at:36,type:'task.status',taskId:'t1',status:'waiting_human'});
+  }
+  if(beforeStep!==2){
   add({...base,at:37,type:'artifact.created',taskId:'t0',artifactId:'preview',revision:2,name:data.file,content:data.content});
   add({...base,at:38,type:'validation.finished',artifactId:'preview',revision:2,result:index?'failed':'passed'});
+  }else add({...base,at:37,type:'artifact.created',taskId:'t0',artifactId:'preview',revision:1,name:data.file,content:'Черновик'});
   add({...base,at:39,type:'artifact.created',taskId:'t3',artifactId:'report',revision:1,name:data.report,content:'Подготовлена сводка за неделю.'});
   add({...base,at:40,type:'task.status',taskId:'t3',status:'completed'});
   return replay(events,45);
 }
 
-export const tasks=['Найдите и откройте вопрос, на который команда ждёт вашего ответа.',
+export const tasks=['Дождитесь появления вопроса и откройте запрос, на который команда ждёт вашего ответа.',
   'Определите состояние задачи «Сводка» и статус проверки её файла. Отдельно укажите, свежие ли данные у Яна.',
-  'Откройте вторую версию catalog.html и укажите результат проверки.'];
+  'Дождитесь публикации, откройте вторую версию catalog.html и укажите результат проверки.'];
 export function promptFor(index:number,n:number){
   return tasks[n].replace('Сводка',sets[index].titles[3]).replace('Яна',index?'Ани':'Яна').replace('catalog.html',sets[index].file);
 }

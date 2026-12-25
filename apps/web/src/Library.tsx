@@ -5,7 +5,7 @@ import {paintPerson,paintRoom} from './libraryArt';
 import './library.css';
 
 const {agents,tasks}=largeTeam;
-const roles={research:'Поиск материалов',build:'Разработка',validate:'Проверка',human:'Ждёт ответа'};
+export const roles={research:'Поиск материалов',build:'Разработка',validate:'Проверка',human:'Ждёт ответа'};
 const flags={waiting_human:'?',failed:'!',blocked:'Ⅱ',running:'',completed:'✓'};
 
 const Background=memo(function Background({room}:{room:number}){
@@ -57,19 +57,20 @@ export function Controls({clock,choose}:Playback){
     </div>
   </div>
 }
-export function Library({clock,selected,person,choose,status}:Playback & {selected:string;person:string;status:Record<string,string>}){
+type Experiment={publication:boolean;state:typeof largeTeam;label:(id:string)=>string};
+export function Library({clock,selected,person,choose,status,experiment}:Playback & {selected:string;person:string;status:Record<string,string>;experiment?:Experiment}){
   const {time,seek}=clock;
-  const {agents,tasks}=libraryAt(time);
+  const {agents,tasks}=experiment?.state??libraryAt(time);
   const rooms=Object.values(tasks);
   function show(e:typeof transfers[number]){choose(e.taskId,e.to);seek(e.at)}
   const focus=agents[person]?.taskId===selected?agents[person]:undefined;
   return <div className="library">
     <div className="stacks">{rooms.map((room,n)=>{
       const people=Object.values(agents).filter(a=>a.taskId===room.id);
-      const handoffs=transfers.filter(e=>e.taskId===room.id);
+      const handoffs=experiment?[]:transfers.filter(e=>e.taskId===room.id);
       const moving=handoffs.find(e=>time>=e.at-3.8&&time<e.at+2);
       const current=handoffs.filter(e=>e.at<=time).at(-1);
-      const owner=room.assignee??handoffs[0].from;
+      const owner=room.assignee??handoffs[0]?.from;
       const delta=moving?time-moving.at:0;
       const start=people.findIndex(a=>a.id===moving?.from),end=people.findIndex(a=>a.id===moving?.to);
       const travel=Math.max(0,Math.min(1,(delta+3.8)/3,(2-delta)/1.8));
@@ -77,15 +78,16 @@ export function Library({clock,selected,person,choose,status}:Playback & {select
       const shift=(distance-10)*travel;
       const packet=delta<0?shift+5:distance+5;
       return <section key={room.id} className={selected===room.id?'picked':''}>
-        <button className="lib-heading" onClick={()=>choose(room.id)}>{room.title}<small>{status[room.status]}</small></button>
+        <button className="lib-heading" onClick={()=>choose(room.id)}>{room.title}<small>{status[room.status]}</small>{experiment?.publication&&room.id==='t0'&&<small className="publication">{experiment.state.artifacts.preview.name} · v{experiment.state.artifacts.preview.revision}</small>}</button>
         <div className="staff stage">
           <Background room={n}/>
           {people.map((a,i)=>{
             const walking=moving?.from===a.id;
-            const x=10+i*20+(walking?shift:0);
+            const seat=experiment?30+i*40:10+i*20;
+            const x=seat+(walking?shift:0);
             const bounce=walking&&travel>0&&travel<1?Math.floor(time*6)%2:0;
             const y=walking?Math.min(1,travel*5)*10+bounce:0;
-            const title=a.name+' · '+roles[a.activity]+' · '+status[a.status];
+            const title=a.name+' · '+roles[a.activity]+' · '+(experiment?experiment.label(a.id):status[a.status]);
             return <div key={a.id}>
               <button title={title} aria-label={title} aria-pressed={focus?.id===a.id}
                 onClick={()=>choose(room.id,a.id)} style={{left:x+'%',bottom:40+y+'%'}}
@@ -93,17 +95,18 @@ export function Library({clock,selected,person,choose,status}:Playback & {select
                 <Person id={a.id} stride={walking&&travel>0&&travel<1?bounce+1:0}/>
                 {flags[a.status]&&<em>{flags[a.status]}</em>}
               </button>
-              <span className={a.status+(owner===a.id?' owner':'')} style={{left:10+i*20+'%'}}>{a.name}</span>
+              <span className={a.status+(owner===a.id?' owner':'')} style={{left:seat+'%'}}>{a.name}</span>
             </div>
           })}
           {moving&&<div className="parcel" aria-hidden style={{left:(10+start*20+packet)+'%',bottom:delta<0?(42+Math.min(1,travel*5)*10)+'%':'43%'}}/>}
         </div>
+        {experiment?<div className="experiment-info">{people.map(a=><button key={a.id} className={a.status} onClick={()=>choose(room.id,a.id)}><b>{a.name} · {roles[a.activity]}</b>{experiment.label(a.id)}</button>)}</div>:
         <div className="job">{room.status==='completed'?<><b>Каталог v{libraryAt(time).artifacts.preview.revision}</b>{libraryAt(time).artifacts.preview.validation==='passed'?'Проверка пройдена':'Не проверено'}</>:moving&&delta<0?
           <><b>{agents[moving.from].name} → {agents[moving.to].name}</b>{moving.label}</>:
-          <><b>{agents[owner].name}</b>{current?.label??roles[agents[owner].activity]}</>}</div>
+          <><b>{agents[owner].name}</b>{current?.label??roles[agents[owner].activity]}</>}</div>}
       </section>
     })}</div>
-    <section className="lib-history">
+    {!experiment&&<><section className="lib-history">
       <h2>Версии каталога</h2>
       {timeline.map(e=>{
         const label=e.type==='validation.finished'?(e.result==='passed'?'Проверка пройдена':'Ошибка проверки'):
@@ -120,6 +123,6 @@ export function Library({clock,selected,person,choose,status}:Playback & {select
       {transfers.map(e=><button key={e.id} aria-current={e.at<=time&&time<e.at+5} onClick={()=>show(e)}>
         <small>{e.at} с</small><b>{agents[e.from].name} → {agents[e.to].name}</b>{e.label}
       </button>)}
-    </section>
+    </section></>}
   </div>
 }

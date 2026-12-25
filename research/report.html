@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-офис | Сравнение интерфейсов</title>
+<style>
+body{background:#f6efdf;color:#392d25;font:17px/1.5 system-ui;margin:4% auto;padding:0 5%;max-width:920px}
+h1,h2{font-family:Georgia,serif;line-height:1.12;color:#58362b}h1{font-size:clamp(28px,5vw,46px)}
+section,details{background:#fffaf0;border:1px solid #c9b698;padding:1.3em;margin:1em 0;overflow:auto}
+button,::file-selector-button{background:#295444;color:white;border:0;padding:12px;cursor:pointer}
+summary,b{color:#295444}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:9px;text-align:right;border-bottom:1px solid #d5c6ae}td:first-child,th:first-child{text-align:left}
+textarea{width:96%;font:inherit;padding:1%;min-height:6em}#note{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{body{background:white;font-size:11pt;margin:0;padding:0}details,.controls,textarea{display:none}section{border:0;padding:0;overflow:visible}table,tr,h2{break-inside:avoid}h2{break-after:avoid}}
+</style>
+<body>
+<b>ИИ-ОФИС &nbsp; / &nbsp; ИССЛЕДОВАНИЕ 04</b>
+<h1>Где проще следить за командой?</h1>
+<p>Сравниваем пиксельную библиотеку с комнатами задач и список по задачам. Каждый участник видит оба интерфейса. В каждом блоке четыре задачи и восемь агентов. В первом задании появляется вопрос, в третьем публикуется новая версия файла. Во втором задании используется фиксированное состояние. Общая панель предупреждений отключена.</p>
+<details open><summary>Как провести сессию</summary>
+<ol>
+<li>Для удалённого участия отправьте только participant.html и уникальный номер. Попросите открыть файл на компьютере в браузере, оставить «Пробная сессия» выключенной и вернуть скачанный JSON. В этом варианте нет автосохранения. Не смешивайте разные условия проведения без отметки в отчёте.</li>
+<li>Пригласите 8 человек, по возможности с разным опытом работы с ИИ. Используйте один компьютер, одинаковый масштаб и одну версию приложения. Проверьте процедуру сами с флажком «Пробная сессия».</li>
+<li>Откройте установленный ИИ-офис → Исследование → Начать исследование. Выдайте уникальный номер от 1 до 8. Снимите флажок пробной сессии. В публичной демоверсии все проходы пробные.</li>
+<li>Прочитайте инструкцию ниже. Участник сам подтверждает согласие. Не подсказывайте, где искать ответ. Не показывайте эту страницу и ответы других людей. При отказе остановите сессию.</li>
+<li>После трёх заданий участник оценивает понятность от 1 до 7 и переходит ко второму интерфейсу. После второй оценки нажмите «Скачать ответы JSON». Сохраните файл до перехода к следующему участнику. Проверьте номер и флажок перед каждым проходом.</li>
+<li>Спросите после сессии, где человек замешкался, что помогло выбрать задачу и как он понял, что файл проверен. Запишите наблюдения без имён. При техническом сбое отметьте причину и повторите весь проход с тем же номером. Не исключайте ошибки участников.</li>
+</ol>
+<h2>Инструкция участнику</h2>
+<p>«Мы проверяем, насколько удобно следить за работой команды. Участие добровольное, можно остановиться в любой момент. Мы сохраним под номером ваши ответы, время, число действий и оценки для курсовой работы. В каждом интерфейсе будет три задания. Сначала прочитайте задание, затем нажмите “Начать задание”. У вас две минуты. Можно пропустить задание. После каждого блока оцените, насколько понятен интерфейс».</p>
+<p>Храните выгрузки локально, публикуйте только сводные показатели. Сохранённые в браузере сессии доступны в разделе результатов на этом устройстве.</p>
+</details>
+<details><summary>Порядок показа и ключ для ведущего</summary>
+<p>№ 1, 5 — офис A → список B<br>№ 2, 6 — список A → офис B<br>№ 3, 7 — офис B → список A<br>№ 4, 8 — список B → офис A.</p>
+<p>Для каждого набора оба представления используют один снимок. Участник решает однотипные задания на разных примерах, чтобы не повторять ответ по памяти.</p>
+<table><tr><th>Задание</th><th>A</th><th>B</th></tr>
+<tr><td>Найти открытый запрос</td><td>Поиск, Марк</td><td>Фильтры, Ева</td></tr>
+<tr><td>Определить три состояния</td><td>Сводка завершена, у Яна нет свежих данных, файл не проверен</td><td>Отчёт завершён, у Ани свежие данные, файл не проверен</td></tr>
+<tr><td>Открыть файл v2</td><td>catalog.html, проверка пройдена</td><td>poster.html, проверка не пройдена</td></tr></table>
+</details>
+<section class="controls"><h2>Загрузить ответы · протокол 2</h2>
+<p>Выберите все индивидуальные файлы office-*.json за один раз или одну общую выгрузку sessions.json. Сессии старого протокола исключаются. Новый выбор заменяет предыдущий. Обработка выполняется в браузере.</p>
+<input id="files" type="file" multiple accept=".json"> <button onclick="window.print()">Печать / PDF</button>
+<p id="log" role="status"></p></section>
+<section id="out"><h2>Результатов пока нет</h2>Для сравнения нужны завершённые сессии участников.</section>
+<h2>Методика расчёта</h2>
+<p>После задержки 3–5 с появляется событие. Время ответа отсчитывается с обновления интерфейса до отправки, в задании на состояния — с показа данных. Время реакции отсчитывается до первого выбора задачи или агента, даже ошибочного. Пропуски без выбора исключаются только из медианы реакции. За ошибку, пропуск или истечение лимита начисляется 120 с. Во втором задании должны совпасть все три состояния. Время блока равно сумме трёх значений. Для каждого участника экономия равна 100 × (время списка − время офиса) / время списка.</p>
+<p>Критерии пилота при 8 и более участниках — медиана индивидуальной экономии не менее 20% и точность офиса не ниже точности списка более чем на 5 процентных пунктов. Точность определяется долей верных ответов. Это практические пороги, статистическая значимость не оценивается.</p>
+<h2>Ограничения и рекомендации</h2>
+<p>Сравниваются пиксельная сцена и список с одинаковой группировкой по задачам. Первый выбор лишь косвенно отражает момент обнаружения события. Системные задержки отрисовки не измеряются. Выводы о движении персонажей, реальных чатах и работе с 20 агентами требуют отдельной проверки.</p>
+<textarea placeholder="Укажите даты, состав группы, условия, исключения и наблюдения. Для каждой проблемы запишите, что стоит изменить и как проверить улучшение. Перед закрытием сохраните PDF."></textarea><p id="note"></p>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(1).replace('.',','),views=['Офис','Список']
+document.querySelector('textarea').oninput=e=>$('note').textContent=e.target.value
+function valid(s){
+ if(!s||s.protocol!==2||s.practice!==false||s.agents!==8||!Number.isSafeInteger(s.code)||s.code<1||
+ !Array.isArray(s.ratings)||s.ratings.length!==2||!s.ratings.every(x=>Number.isInteger(x)&&x>=1&&x<=7)||
+ !Array.isArray(s.rows)||s.rows.length!==6)return false
+ const g=(s.code-1)%4
+ return s.rows.every((r,i)=>r&&r.step===i%3+1&&(r.reaction===null||Number.isFinite(r.reaction)&&r.reaction>=0&&r.reaction<=r.seconds)&&r.view===views[(g+Math.floor(i/3))%2]&&
+ r.set==='AB'[(Number(g>=2)+Math.floor(i/3))%2]&&typeof r.correct==='boolean'&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=120&&(!r.correct||r.seconds<120))
+}
+const med=a=>{a.sort((x,y)=>x-y);return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2}
+const time=r=>r.correct?r.seconds:120
+const table=(heads,rows)=>'<table><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+// Resample participants with both blocks intact.
+function interval(pairs,stat){
+ if(pairs.length<2)return 'недостаточно данных'
+ let seed=42771
+ const values=Array.from({length:5000},()=>stat(pairs.map(()=>{
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0
+   return pairs[Math.floor(seed/4294967296*pairs.length)]
+ }))).sort((a,b)=>a-b)
+ return '['+fmt(values[125])+' … '+fmt(values[4874])+']'
+}
+function render(data){
+ const n=data.length
+ if(!n)return '<h2>Нет полных основных сессий</h2>'
+ const groups=[0,0,0,0]
+ const pairs=data.map(s=>{
+ groups[(s.code-1)%4]++
+ return views.map(v=>{
+ const rows=s.rows.filter(r=>r.view===v)
+ return {rows,total:rows.reduce((a,r)=>a+time(r),0),correct:rows.filter(r=>r.correct).length,rating:s.ratings[Number(s.rows[0].view!==v)]}
+ })})
+ const gain=med(pairs.map(([o,l])=>100*(l.total-o.total)/l.total))
+ const delta=100*pairs.reduce((a,[o,l])=>a+o.correct-l.correct,0)/(3*n)
+ const ciGain=interval(pairs,a=>med(a.map(([o,l])=>100*(l.total-o.total)/l.total)))
+ const ciDelta=interval(pairs,a=>100*a.reduce((t,[o,l])=>t+o.correct-l.correct,0)/(3*a.length))
+ const verdict=n<8?'Пока меньше восьми участников. Итоговый вывод отложен.':gain>=20&&delta>=-5?'Оба практических порога достигнуты.':'Гипотеза по заданным критериям не подтверждена.'
+ const labels=['Запрос','Состояния','Файл']
+ return '<h2>Результаты сравнения</h2><p>Участников — '+n+'. Распределение по четырём порядкам показа — '+groups.join(' / ')+'. '+(new Set(groups).size>1?'Группы несбалансированы. Учитывайте возможный эффект порядка.':'')+'</p>'+
+ table(['Интерфейс','Медиана блока, с','Верно','Точность','Понятность, медиана'],views.map((v,i)=>{
+ const a=pairs.map(p=>p[i]),c=a.reduce((t,x)=>t+x.correct,0)
+ return [v,fmt(med(a.map(x=>x.total))),c+' / '+3*n,fmt(100*c/(3*n))+'%',fmt(med(a.map(x=>x.rating)))+' / 7']
+ }))+'<p>Медианная экономия времени в офисе составила '+fmt(gain)+'% (95% ДИ '+ciGain+'). Разница точности (офис минус список) составила '+fmt(delta)+' п. п. (95% ДИ '+ciDelta+'). <b>'+verdict+'</b></p>'+
+ table(['Задание','Офис, с¹','Список, с¹','Ошибки офиса','Ошибки списка'],labels.map((v,k)=>{
+ const a=[0,1].map(i=>pairs.map(p=>p[i].rows[k]))
+ return [v,...a.map(b=>fmt(med(b.map(time)))),...a.map(b=>b.filter(r=>!r.correct).length)]
+ }))+
+ table(['Задание','Разница времени², с','95% ДИ, с','Разница точности, п. п.','95% ДИ, п. п.'],labels.map((v,k)=>{
+ const diff=a=>med(a.map(([o,l])=>time(l.rows[k])-time(o.rows[k])))
+ const acc=a=>100*a.reduce((t,[o,l])=>t+Number(o.rows[k].correct)-Number(l.rows[k].correct),0)/a.length
+ return [v,fmt(diff(pairs)),interval(pairs,diff),fmt(acc(pairs)),interval(pairs,acc)]
+ }))+
+ table(['Первая реакция','Офис, с (n)','Список, с (n)'],[0,2].map(k=>[labels[k],...[0,1].map(i=>{
+ const a=pairs.map(p=>p[i].rows[k].reaction).filter(Number.isFinite)
+ return a.length?fmt(med(a))+' ('+a.length+')':'нет выбора'
+ })]))+'<small>¹ Медиана с учётом штрафов. Ошибки включают пропуски и тайм-ауты. ² Медиана парных разностей времени (список минус офис). Для точности порядок обратный. Положительные значения в пользу офиса.</small><p>95% доверительные интервалы получены процентильным бутстрэпом по участникам, 5000 повторов. В каждом повторе обе сессии участника остаются вместе. На малой выборке границы могут быть нестабильными, особенно при отсутствии ошибок. Пороги оцениваются по точечным оценкам.</p><p>Для следующей итерации '+(delta< -5?'разберите неверные ответы по типам заданий и проверьте, где участники путают состояния.':gain<20?'сравните пути к ответу в самом медленном задании и проверьте, можно ли сократить число переходов.':'повторите сравнение с 20 агентами и измерьте, сохраняется ли выигрыш при росте нагрузки.')+'</p>'
+}
+$('files').onchange=async e=>{
+ const seen=new Map(),files=e.target
+ files.disabled=true
+ $('out').textContent=''
+ try{
+ let practice=0,invalid=0,duplicates=0
+ for(const f of files.files){
+ let input
+ try{input=JSON.parse(await f.text())}catch{throw Error('Не удалось прочитать '+f.name)}
+ for(const s of Array.isArray(input)?input:[input]){
+ if(s?.practice===true){practice++;continue}
+ if(!valid(s)){invalid++;continue}
+ const old=seen.get(s.code)
+ if(old){
+ duplicates++
+ if(JSON.stringify(old)===JSON.stringify(s))continue
+ if(!Number.isFinite(old.savedAt)||!Number.isFinite(s.savedAt)||old.savedAt===s.savedAt)throw Error('Повтор номера '+s.code+'. Выберите одну полную сессию этого участника.')
+ if(old.savedAt>s.savedAt)continue
+ }
+ seen.set(s.code,s)
+ }}
+ $('log').textContent='Исключено пробных — '+practice+', неполных или некорректных — '+invalid+', повторов — '+duplicates+'.'
+ $('out').innerHTML=render([...seen.values()])
+ $('out').insertAdjacentHTML('beforeend','<small>'+$('log').textContent+'</small>')
+ }catch(err){$('log').textContent=err.message}finally{files.disabled=false;files.value=''}
+}
+</script></body></html>
