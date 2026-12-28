@@ -54,6 +54,27 @@ try{
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
  await page.screenshot({path:'output/review-check.png'});
+ await click('Разработка FitLog AI');
+ await expect(page.locator('.trace-desk')).toHaveCount(4);
+ await expect(range).toHaveAttribute('max','21');
+ await range.fill('11');
+ await expect(page.locator('.trace-head')).toContainText('В работе 3 из 3');
+ await expect(page.locator('.fit-links a').first()).toHaveAttribute('href','https://w1nt0reze.github.io/fitlog-ai/');
+ await range.fill('21');
+ await expect(page.locator('.trace-head')).toContainText('В работе 0 из 3');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await page.locator('a[href="#compare"]').click();
+ for(let i=0;i<4;i++){
+   await page.locator('.trial select').selectOption(String(i));
+   for(let j=0;j<4;j++){
+     await click('Начать пробу');
+     const q=j^(i>=2?1:0);
+     const who=['Три','Два','Телефон','Тесты'][q];
+     await page.locator('.trial-options button').filter({hasText:who}).click();
+   }
+   await expect(page.locator('.trial p').filter({hasText:'2 из 2 верно'})).toHaveCount(2);
+   await click('Попробовать другой порядок');
+ }
  expect(errors).toHaveLength(0);
  console.log(url||'Offline OK');
 }finally{await browser.close()}

@@ -24,3 +24,4 @@ jobs:
       - run: node scripts/build-review.mjs --participant
       - run: node scripts/check-participant.mjs
       - run: npm run demo && node scripts/check-compact.mjs
+      - run: node scripts/check-review.mjs
