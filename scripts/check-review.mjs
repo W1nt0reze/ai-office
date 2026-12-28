@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import {pathToFileURL} from 'node:url';
-const browser=await chromium.launch({channel:'msedge',headless:true});
+const browser=await chromium.launch({...(process.env.CI?{}:{channel:'msedge'}),headless:true});
 try{
  const url=process.argv[2];
  const page=await browser.newPage({offline:!url,viewport:{width:1369,height:920}});
@@ -33,7 +33,26 @@ try{
  await click('Пробное исследование');await click('Согласен участвовать');await click('Начать задание');
  await expect(page.locator('.reader')).toHaveCount(8);
  await click(/Запись Codex/);await click('Пауза');await click('Далее');
- await expect(page.locator('main')).toContainText('из 28');
+ await expect(page.locator('main')).toContainText('2 из 20');
+ const range=page.getByRole('slider',{name:'Номер события'});
+ await expect(page.locator('.trace-desk')).toHaveCount(6);
+ await range.fill('4');
+ await expect(page.locator('.trace-caption')).toContainText('Диагностика → Вёрстка');
+ await expect(page.locator('.trace-head')).toContainText('В работе 3 из 5');
+ await page.screenshot({path:'output/review-desktop.png'});
+ const late=[];
+ for(let i=1;i<=20;i++){
+  await range.fill(String(i));
+  if(await page.locator('.trace-caption.late').count())late.push(i);
+ }
+ expect(late).toEqual([12,15,17]);
+ await expect(page.locator('.trace-head')).toContainText('В работе 0 из 5');
+ await click('Сначала');
+ await expect(range).toHaveValue('1');
+ await click('Пауза');
+ await range.fill('15');
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
  await page.screenshot({path:'output/review-check.png'});
  expect(errors).toHaveLength(0);
  console.log(url||'Offline OK');
