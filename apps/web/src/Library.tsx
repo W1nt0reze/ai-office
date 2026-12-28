@@ -86,7 +86,7 @@ export function Library({clock,selected,person,choose,status,experiment}:Playbac
             const seat=experiment?30+i*40:10+i*20;
             const x=seat+(walking?shift:0);
             const bounce=walking&&travel>0&&travel<1?Math.floor(time*6)%2:0;
-            const y=walking?Math.min(1,travel*5)*10+bounce:0;
+            const y=walking?Math.min(1,travel*5)*28+bounce:0;
             const title=a.name+' · '+roles[a.activity]+' · '+(experiment?experiment.label(a.id):status[a.status]);
             return <div key={a.id}>
               <button title={title} aria-label={title} aria-pressed={focus?.id===a.id}
@@ -98,7 +98,7 @@ export function Library({clock,selected,person,choose,status,experiment}:Playbac
               <span className={a.status+(owner===a.id?' owner':'')} style={{left:seat+'%'}}>{a.name}</span>
             </div>
           })}
-          {moving&&<div className="parcel" aria-hidden style={{left:(10+start*20+packet)+'%',bottom:delta<0?(42+Math.min(1,travel*5)*10)+'%':'43%'}}/>}
+          {moving&&<div className="parcel" aria-hidden style={{left:(10+start*20+packet)+'%',bottom:delta<0?(42+Math.min(1,travel*5)*28)+'%':'43%'}}/>}
         </div>
         {experiment?<div className="experiment-info">{people.map(a=><button key={a.id} className={a.status} onClick={()=>choose(room.id,a.id)}><b>{a.name} · {roles[a.activity]}</b>{experiment.label(a.id)}</button>)}</div>:
         <div className="job">{room.status==='completed'?<><b>Каталог v{libraryAt(time).artifacts.preview.revision}</b>{libraryAt(time).artifacts.preview.validation==='passed'?'Проверка пройдена':'Не проверено'}</>:moving&&delta<0?

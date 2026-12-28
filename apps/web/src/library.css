@@ -54,3 +54,20 @@
 .experiment-info{display:grid;grid-template-columns:1fr 1fr}
 .study .experiment-info button{display:grid;gap:3px;text-align:left;font-size:13px;padding:6px;min-width:0}
 .study .publication{margin:0 0 8px;color:var(--accent);font-weight:bold}
+
+/* Preserve the room aspect ratio and use the same top spacing in both demo views. */
+@media (min-width:1091px) and (max-height:879px){
+  .review-bar:has(+ .study .lib-tools){padding-block:4px}
+  .review-bar:has(+ .study .lib-tools) button{padding-block:5px}
+  .study:has(.lib-tools) > header{min-height:44px;padding-block:4px}
+  .study:has(.lib-tools) > header button,
+  .study:has(.lib-tools) > .study-title button{padding-block:6px}
+  .study:has(.lib-tools) > .study-title{padding-block:5px}
+  .study:has(.lib-tools) > .study-title h1{font-size:24px}
+  .study:has(.lib-tools) .signals{margin-bottom:8px}
+  .study:has(.lib-tools) .signals :is(button,p){min-height:38px;padding-block:6px}
+  .study .library .lib-tools{margin-bottom:6px}
+  .study:has(.lib-tools) .stacks{gap:8px 14px}
+  .study:has(.lib-tools) :is(.lib-heading,.chat-name){padding-block:5px}
+  .study:has(.lib-tools) .job{min-height:28px;padding-block:4px}
+}

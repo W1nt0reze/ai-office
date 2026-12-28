@@ -31,7 +31,7 @@ try{
  await click('Ошибка проверки · Каталог v3');
  await expect(page.locator('aside')).toContainText('Проверка не пройдена');
  await click('Пробное исследование');await click('Согласен участвовать');await click('Начать задание');
- await expect(page.locator('.staff button')).toHaveCount(8);
+ await expect(page.locator('.reader')).toHaveCount(8);
  await click(/Запись Codex/);await click('Пауза');await click('Далее');
  await expect(page.locator('main')).toContainText('из 28');
  await page.screenshot({path:'output/review-check.png'});

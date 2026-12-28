@@ -1,0 +1,962 @@
+[
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 0,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 3,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 6,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 9,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 12,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 15,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 18,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 21,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 24,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 27,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 30,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 33,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 36,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 39,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1280,
+    "height": 720,
+    "t": 42,
+    "visible": 10,
+    "scroll": 100
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 0,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 3,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 6,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 9,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 12,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 15,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 18,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 21,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 24,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 27,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 30,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 33,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 36,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 39,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1366,
+    "height": 768,
+    "t": 42,
+    "visible": 10,
+    "scroll": 84
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 0,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 3,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 6,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 9,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 12,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 15,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 18,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 21,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 24,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 27,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 30,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 33,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 36,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 39,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1440,
+    "height": 900,
+    "t": 42,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 0,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 3,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 6,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 9,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 12,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 15,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 18,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 21,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 24,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 27,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 30,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 33,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 36,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 39,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Офис",
+    "width": 1920,
+    "height": 1080,
+    "t": 42,
+    "visible": 20,
+    "scroll": 0
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 0,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 3,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 6,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 9,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 12,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 15,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 18,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 21,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 24,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 27,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 30,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 33,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 36,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 39,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1280,
+    "height": 720,
+    "t": 42,
+    "visible": 8,
+    "scroll": 499
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 0,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 3,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 6,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 9,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 12,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 15,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 18,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 21,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 24,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 27,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 30,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 33,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 36,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 39,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1366,
+    "height": 768,
+    "t": 42,
+    "visible": 9,
+    "scroll": 451
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 0,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 3,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 6,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 9,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 12,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 15,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 18,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 21,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 24,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 27,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 30,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 33,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 36,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 39,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1440,
+    "height": 900,
+    "t": 42,
+    "visible": 12,
+    "scroll": 319
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 0,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 3,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 6,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 9,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 12,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 15,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 18,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 21,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 24,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 27,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 30,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 33,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 36,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 39,
+    "visible": 15,
+    "scroll": 139
+  },
+  {
+    "view": "Список",
+    "width": 1920,
+    "height": 1080,
+    "t": 42,
+    "visible": 15,
+    "scroll": 139
+  }
+]

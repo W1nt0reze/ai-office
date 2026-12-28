@@ -1,5 +1,7 @@
 # ИИ-офис
 
+[Эксперимент с пятью агентами Codex](https://w1nt0reze.github.io/ai-office/five.html) · [Измерения и методика](research/codex-five)
+
 [Открыть демо на GitHub Pages](https://w1nt0reze.github.io/ai-office/)
 
 [Скачать AI Office для Windows x64](https://github.com/W1nt0reze/ai-office/releases/latest/download/AI-Office-Setup.exe) · [Примечания к выпуску](https://github.com/W1nt0reze/ai-office/releases/latest)
