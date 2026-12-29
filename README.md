@@ -1,5 +1,7 @@
 # ИИ-офис
 
+[Посмотреть скринкаст](https://w1nt0reze.github.io/ai-office/watch.html) · [Проверка на 10, 15 и 20 агентах](research/load.md)
+
 [Как создавали FitLog AI](https://w1nt0reze.github.io/ai-office/#fitlog) · [Открыть дневник](https://w1nt0reze.github.io/fitlog-ai/) · [Сравнить журнал и офис](https://w1nt0reze.github.io/ai-office/#compare) · [Методика](research/fitlog.md)
 
 [Эксперимент с пятью агентами Codex](https://w1nt0reze.github.io/ai-office/five.html) · [Измерения и методика](research/codex-five)
